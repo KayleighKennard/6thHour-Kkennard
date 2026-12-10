@@ -102,46 +102,75 @@ enemyDict = {
 hero = "Laezel"
 enemy = "Goblin"
 
+# Roll initiative
+roll = random.randint(1, 20)
+attack = roll + partyDict[hero]["AtkMod"]
+
 heroInit = random.randint(1, 20) + partyDict[hero]["Init"]
 enemyInit = random.randint(1, 20) + enemyDict[enemy]["Init"]
 
 print("Hero Initiative:", heroInit)
 print("Enemy Initiative:", enemyInit)
-roll=random.randint(1, 20)
 
 if heroInit >= enemyInit:
-    turn ="hero"
+    turn = "hero"
 else:
-    turn ="enemy"
+    turn = "enemy"
 
+# Battle
 while partyDict[hero]["HP"] > 0 and enemyDict[enemy]["HP"] > 0:
 
     if turn == "hero":
-        roll = random.randint(1, 20)
-        attack = roll + partyDict[hero]["AtkMod"]
-print("Hero rolls:", roll)
-if roll == 20:
-    damage = random.randint(1, 6) * 2
-    enemyDict[enemy]["HP"] -= damage
-    print("Critical Hit!", damage, "damage!")
-elif roll == 1:
+        print("Hero rolls:", roll)
+
+        if roll == 20:
+            damage = random.randint(1, 6) * 2
+            enemyDict[enemy]["HP"] -= damage
+            print("Critical Hit!", damage, "damage!")
+
+        elif roll == 1:
             print("Miss!")
-elif attack >= enemyDict[enemy]["AC"]:
+
+        elif attack >= enemyDict[enemy]["AC"]:
             damage = random.randint(1, 6)
             enemyDict[enemy]["HP"] -= damage
             print("Hit!", damage, "damage!")
-else:
+
+        else:
             print("Miss!")
-turn = "enemy"
 
-if roll := random.randint(1, 20):
-    attack = roll + enemyDict[enemy]["AtkMod"]
-print("Enemy rolls:", roll)
-if roll == 20:
-    damage = random.randint(1, 6) * 2
-partyDict[hero]["HP"] -= damage
-print("Critical Hit!", damage, "damage!")
-if roll == 1:
-    print("Miss!")
+        turn = "enemy"
 
+    else:
+        roll = random.randint(1, 20)
+        attack = roll + enemyDict[enemy]["AtkMod"]
+
+        print("Enemy rolls:", roll)
+
+        if roll == 20:
+            damage = random.randint(1, 6) * 2
+            partyDict[hero]["HP"] -= damage
+            print("Critical Hit!", damage, "damage!")
+
+        elif roll == 1:
+            print("Miss!")
+
+        elif attack >= partyDict[hero]["AC"]:
+            damage = random.randint(1, 6)
+            partyDict[hero]["HP"] -= damage
+            print("Hit!", damage, "damage!")
+
+        else:
+            print("Miss!")
+
+        turn = "hero"
+
+    print("Hero HP:", partyDict[hero]["HP"])
+    print("Enemy HP:", enemyDict[enemy]["HP"])
+
+# Winner
+if partyDict[hero]["HP"] <= 0:
+    print("Enemy wins!")
+elif enemyDict[enemy]["HP"] <= 0:
+    print("Hero wins!")
 
